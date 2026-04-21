@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cate Amézaga — VJ · Motion · Mapping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Archivo:ital,wght@0,300;0,400;0,600;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f5f5f0;
+  --gray1: #1a1a1a;
+  --gray2: #2e2e2e;
+  --gray3: #555;
+  --gray4: #999;
+  --gray5: #d0d0cc;
+  --accent: #f5f5f0;
+  --border: 1px solid #2e2e2e;
+  --border-light: 1px solid #d0d0cc;
+  --mono: 'Space Mono', monospace;
+  --display: 'Bebas Neue', sans-serif;
+  --body: 'Archivo', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--body);
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* ─── LANG SWITCHER ─── */
+.lang-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: var(--white);
+  border-bottom: var(--border);
+}
+.lang-logo {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.lang-btns {
+  display: flex;
+  gap: 0;
+}
+.lang-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 6px 14px;
+  border: var(--border);
+  background: transparent;
+  color: var(--gray3);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s;
+  margin-left: -1px;
+}
+.lang-btn:first-child { margin-left: 0; }
+.lang-btn.active { background: var(--black); color: var(--white); }
+.lang-btn:hover:not(.active) { background: var(--gray5); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 45px; left: 0; right: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 32px;
+  background: var(--white);
+  border-bottom: 2px solid var(--black);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-link {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gray3);
+  padding: 14px 20px 12px;
+  border-right: var(--border);
+  white-space: nowrap;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+.nav-link:first-child { border-left: var(--border); }
+.nav-link:hover { color: var(--black); background: var(--gray5); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  padding: 120px 32px 60px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-bottom: 2px solid var(--black);
+  position: relative;
+}
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--gray3);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  border-left: 3px solid var(--black);
+  padding-left: 14px;
+}
+.hero-name {
+  font-family: var(--display);
+  font-size: clamp(72px, 18vw, 200px);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  color: var(--black);
+  margin-bottom: 0;
+}
+.hero-name-sub {
+  font-family: var(--display);
+  font-size: clamp(32px, 7vw, 80px);
+  line-height: 1;
+  color: var(--gray3);
+  margin-bottom: 40px;
+}
+.hero-rule {
+  border: none;
+  border-top: 2px solid var(--black);
+  margin: 40px 0;
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+  border-top: var(--border);
+}
+.hero-meta-item {
+  padding: 18px 20px;
+  border-right: var(--border);
+}
+.hero-meta-item:last-child { border-right: none; }
+.hero-meta-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gray4);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.hero-meta-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--black);
+}
+.hero-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gray4);
+  text-transform: uppercase;
+  padding-top: 28px;
+}
+.hero-scroll-line {
+  flex: 1;
+  height: 1px;
+  background: var(--gray5);
+}
+
+/* ─── SECTIONS ─── */
+section {
+  border-bottom: 2px solid var(--black);
+}
+.sec-header {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 24px 32px 20px;
+  border-bottom: var(--border);
+  background: var(--gray1);
+  color: var(--white);
+}
+.sec-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gray4);
+}
+.sec-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+.sec-body {
+  padding: 40px 32px;
+}
+
+/* ─── ABOUT ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 700px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+.about-bio {
+  padding: 40px 32px 40px 0;
+  border-right: var(--border);
+}
+@media (max-width: 700px) {
+  .about-bio { border-right: none; border-bottom: var(--border); padding: 32px 0; }
+}
+.about-bio p {
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+.about-bio p strong { font-weight: 600; }
+.about-stats {
+  padding: 0 0 0 32px;
+}
+@media (max-width: 700px) {
+  .about-stats { padding: 32px 0 0; }
+}
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: var(--border);
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-num {
+  font-family: var(--display);
+  font-size: 52px;
+  line-height: 1;
+  color: var(--black);
+  min-width: 90px;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--gray3);
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* ─── WORK ─── */
+.project-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px;
+  align-items: start;
+  gap: 0;
+  border-bottom: var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+@media (max-width: 600px) {
+  .project-row { grid-template-columns: 60px 1fr; }
+  .project-toggle-col { display: none; }
+}
+.project-row:last-child { border-bottom: none; }
+.project-row:hover { background: var(--gray5); }
+.project-row.open { background: var(--black); color: var(--white); }
+.proj-year-col {
+  padding: 24px 16px;
+  border-right: var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--gray4);
+  align-self: center;
+}
+.project-row.open .proj-year-col { color: var(--gray4); border-right-color: var(--gray2); }
+.proj-main-col {
+  padding: 24px 24px;
+}
+.proj-cat {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gray4);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.proj-title {
+  font-family: var(--body);
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.proj-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray3);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.project-row.open .proj-desc { color: var(--gray5); }
+.proj-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pill {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--gray5);
+  padding: 3px 8px;
+  color: var(--gray3);
+  text-transform: uppercase;
+}
+.project-row.open .pill {
+  border-color: var(--gray2);
+  color: var(--gray5);
+}
+.project-toggle-col {
+  padding: 24px 20px;
+  border-left: var(--border);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--gray4);
+  align-self: center;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.project-row.open .project-toggle-col {
+  transform: rotate(45deg);
+  color: var(--white);
+  border-left-color: var(--gray2);
+}
+.proj-panel {
+  grid-column: 1 / -1;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+  border-top: 0;
+}
+.proj-panel.open {
+  max-height: 600px;
+  border-top: 1px solid var(--gray2);
+}
+.proj-panel-inner {
+  padding: 24px;
+  background: var(--gray1);
+}
+.proj-img-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+.proj-img {
+  aspect-ratio: 16/9;
+  background: var(--gray2);
+  border: 1px solid var(--gray2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.proj-img-placeholder {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: var(--gray4);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px;
+}
+
+/* ─── SKILLS ─── */
+.skills-outer {
+  padding: 40px 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+}
+.skill-block {
+  padding: 28px 24px;
+  border-right: var(--border);
+  border-bottom: var(--border);
+}
+.skill-block:nth-child(even) { }
+.skill-block-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--gray4);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--black);
+}
+.skill-list {
+  list-style: none;
+}
+.skill-list li {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--black);
+  padding: 5px 0;
+  border-bottom: var(--border);
+  line-height: 1.4;
+}
+.skill-list li:last-child { border-bottom: none; }
+
+/* ─── CONTACT ─── */
+.contact-outer {
+  padding: 60px 32px;
+}
+.contact-big {
+  font-family: var(--display);
+  font-size: clamp(48px, 11vw, 130px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--black);
+  margin-bottom: 60px;
+}
+.contact-big a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 4px solid var(--black);
+  transition: color 0.2s;
+}
+.contact-big a:hover { color: var(--gray3); }
+.contact-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--black);
+}
+.contact-item {
+  padding: 20px 0 20px;
+  border-right: var(--border);
+  padding-right: 24px;
+  margin-right: 0;
+}
+.contact-item:last-child { border-right: none; }
+.contact-item + .contact-item { padding-left: 24px; }
+.contact-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gray4);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+.contact-val {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--black);
+  text-decoration: none;
+  display: block;
+  line-height: 1.5;
+}
+.contact-val:hover { text-decoration: underline; }
+.avail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: var(--border);
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.avail-dot {
+  width: 7px; height: 7px;
+  background: var(--black);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid var(--black);
+  background: var(--black);
+  color: var(--gray4);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer p {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+/* ─── REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 600px) {
+  .lang-bar { padding: 12px 16px; }
+  nav { padding: 0 16px; top: 41px; }
+  .nav-link { padding: 12px 14px 10px; font-size: 9px; }
+  .hero { padding: 100px 16px 40px; }
+  .about-bio { padding: 32px 0; }
+  .about-stats { padding: 24px 0 0; }
+  .sec-body, .contact-outer { padding: 32px 16px; }
+  .sec-header { padding: 20px 16px; }
+  .skills-outer { padding: 0; }
+  .proj-main-col { padding: 18px 14px; }
+  .proj-year-col { padding: 18px 10px; }
+  .hero-meta-item { padding: 14px 12px; }
+  .hero-meta-item:nth-child(n+3) { border-top: var(--border); }
+  footer { padding: 16px; }
+}
+
+/* ─── GRID TEXTURE ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+.lang-bar, nav, section, footer, .hero { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <a href="#" class="lang-logo">CA / 2026</a>
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="setLang('es',this)">ES</button>
+    <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+    <button class="lang-btn" onclick="setLang('ca',this)">CA</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#work" class="nav-link" data-es="Trabajo" data-en="Work" data-ca="Treball">Trabajo</a>
+  <a href="#about" class="nav-link" data-es="Sobre mí" data-en="About" data-ca="Sobre mi">Sobre mí</a>
+  <a href="#skills" class="nav-link" data-es="Herramientas" data-en="Tools" data-ca="Eines">Herramientas</a>
+  <a href="#contact" class="nav-link" data-es="Contacto" data-en="Contact" data-ca="Contacte">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow" data-es="VJ · Motion Design · Mapping · Producción AV" data-en="VJ · Motion Design · Mapping · AV Production" data-ca="VJ · Motion Design · Mapping · Producció AV">VJ · Motion Design · Mapping · Producción AV</div>
+    <div class="hero-name">CATE</div>
+    <div class="hero-name-sub">AMÉZAGA</div>
+    <hr class="hero-rule">
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-es="Ubicación" data-en="Location" data-ca="Ubicació">Ubicación</span>
+        <span class="hero-meta-val">Barcelona, ES</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-es="Disponibilidad" data-en="Availability" data-ca="Disponibilitat">Disponibilidad</span>
+        <span class="hero-meta-val" data-es="Europa · Giras" data-en="Europe · Touring" data-ca="Europa · Gires">Europa · Giras</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-es="Experiencia" data-en="Experience" data-ca="Experiència">Experiencia</span>
+        <span class="hero-meta-val">7+ <span data-es="años" data-en="years" data-ca="anys">años</span></span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-es="Autorización" data-en="Authorization" data-ca="Autorització">Autorización</span>
+        <span class="hero-meta-val">EU Work Auth.</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="hero-scroll-line"></div>
+    <span data-es="Scroll" data-en="Scroll" data-ca="Desplaça">Scroll</span>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title" data-es="TRABAJO" data-en="WORK" data-ca="TREBALL">TRABAJO</h2>
+  </div>
+  <div class="sec-body" style="padding: 0;">
+
+    <!-- Project 1 -->
+    <div class="project-row reveal" onclick="toggleProj(this)">
+      <div class="proj-year-col">2024</div>
+      <div class="proj-main-col">
+        <div class="proj-cat" data-es="Mapping · Festival · Live" data-en="Mapping · Festival · Live" data-ca="Mapping · Festival · En viu">Mapping · Festival · Live</div>
+        <div class="proj-title">Esperanzah! Festival</div>
+        <div class="proj-desc" data-es="Mapping arquitectónico y VJing en directo en festival de música en Bélgica. Diseño y operación de visuales en tiempo real sincronizadas con la actuación." data-en="Architectural mapping and live VJing at a music festival in Belgium. Design and real-time visual operation synced to live performance." data-ca="Mapping arquitectònic i VJing en directe en festival de música a Bèlgica. Disseny i operació de visuals en temps real sincronitzades amb l'actuació.">Mapping arquitectónico y VJing en directo en festival de música en Bélgica. Diseño y operación de visuales en tiempo real sincronizadas con la actuación.</div>
+        <div class="proj-pills"><span class="pill">Resolume Arena</span><span class="pill">MadMapper</span><span class="pill">After Effects</span></div>
+      </div>
+      <div class="project-toggle-col">+</div>
+      <div class="proj-panel">
+        <div class="proj-panel-inner">
+          <div class="proj-img-grid">
+            <div class="proj-img"><img src="img/esperanzah-1.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/esperanzah-1.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/esperanzah-2.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/esperanzah-2.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/esperanzah-3.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/esperanzah-3.jpg</div>'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-row reveal" onclick="toggleProj(this)">
+      <div class="proj-year-col">2024</div>
+      <div class="proj-main-col">
+        <div class="proj-cat" data-es="LED · Corporativo · Live" data-en="LED · Corporate · Live" data-ca="LED · Corporatiu · En viu">LED · Corporativo · Live</div>
+        <div class="proj-title">Fira de Barcelona — Evento Corporativo</div>
+        <div class="proj-desc" data-es="Operación de pantallas LED de gran formato y configuración técnica para evento corporativo de gran escala en Fira de Barcelona." data-en="Large-format LED screen operation and technical setup for a large-scale corporate event at Fira de Barcelona." data-ca="Operació de pantalles LED de gran format i configuració tècnica per a un gran event corporatiu a la Fira de Barcelona.">Operación de pantallas LED de gran formato y configuración técnica para evento corporativo de gran escala en Fira de Barcelona.</div>
+        <div class="proj-pills"><span class="pill">NovaLCT</span><span class="pill">Resolume</span><span class="pill">vMix</span></div>
+      </div>
+      <div class="project-toggle-col">+</div>
+      <div class="proj-panel">
+        <div class="proj-panel-inner">
+          <div class="proj-img-grid">
+            <div class="proj-img"><img src="img/fira-1.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/fira-1.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/fira-2.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/fira-2.jpg</div>'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-row reveal" onclick="toggleProj(this)">
+      <div class="proj-year-col">2023</div>
+      <div class="proj-main-col">
+        <div class="proj-cat" data-es="TV · Motion · Broadcast" data-en="TV · Motion · Broadcast" data-ca="TV · Motion · Broadcast">TV · Motion · Broadcast</div>
+        <div class="proj-title">C5N — Motion Graphics TV</div>
+        <div class="proj-desc" data-es="Diseño y animación de motion graphics para programación en vivo de canal de noticias argentino. Gráficas de productora, lower thirds y paquetes visuales para emisión en directo." data-en="Motion graphics design and animation for live programming on an Argentine news channel. Production graphics, lower thirds, and visual packages for live broadcast." data-ca="Disseny i animació de motion graphics per a programació en directe de canal de notícies argentí. Gràfiques de productora, lower thirds i paquets visuals per a emissió en directe.">Diseño y animación de motion graphics para programación en vivo de canal de noticias argentino. Gráficas de productora, lower thirds y paquetes visuales para emisión en directo.</div>
+        <div class="proj-pills"><span class="pill">After Effects</span><span class="pill">Premiere Pro</span><span class="pill">Illustrator</span></div>
+      </div>
+      <div class="project-toggle-col">+</div>
+      <div class="proj-panel">
+        <div class="proj-panel-inner">
+          <div class="proj-img-grid">
+            <div class="proj-img"><img src="img/c5n-1.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/c5n-1.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/c5n-2.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/c5n-2.jpg</div>'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-row reveal" onclick="toggleProj(this)">
+      <div class="proj-year-col">2022</div>
+      <div class="proj-main-col">
+        <div class="proj-cat" data-es="Mapping · Patrimonio · Arte" data-en="Mapping · Heritage · Art" data-ca="Mapping · Patrimoni · Art">Mapping · Patrimonio · Arte</div>
+        <div class="proj-title">Mapping Edilicio — Buenos Aires</div>
+        <div class="proj-desc" data-es="Proyección monumental sobre fachada histórica en Buenos Aires. Concepto, diseño y producción del mapping completo con animación 3D." data-en="Monumental projection on historic facade in Buenos Aires. Full concept, design and mapping production with 3D animation." data-ca="Projecció monumental sobre façana històrica a Buenos Aires. Concepte, disseny i producció completa del mapping amb animació 3D.">Proyección monumental sobre fachada histórica en Buenos Aires. Concepto, diseño y producción del mapping completo con animación 3D.</div>
+        <div class="proj-pills"><span class="pill">Cinema 4D</span><span class="pill">MadMapper</span><span class="pill">After Effects</span></div>
+      </div>
+      <div class="project-toggle-col">+</div>
+      <div class="proj-panel">
+        <div class="proj-panel-inner">
+          <div class="proj-img-grid">
+            <div class="proj-img"><img src="img/mapping-1.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/mapping-1.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/mapping-2.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/mapping-2.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/mapping-3.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/mapping-3.jpg</div>'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="project-row reveal" onclick="toggleProj(this)">
+      <div class="proj-year-col">2022</div>
+      <div class="proj-main-col">
+        <div class="proj-cat" data-es="Deportes · LED · Brand Motion" data-en="Sports · LED · Brand Motion" data-ca="Esports · LED · Brand Motion">Deportes · LED · Brand Motion</div>
+        <div class="proj-title">Premier Padel 2022</div>
+        <div class="proj-desc" data-es="Contenido para pantallas LED de gran formato en evento deportivo internacional. Scoreboard animado, branding en movimiento y gráficas de partido." data-en="Content for large-format LED screens at international sports event. Animated scoreboard, motion branding and match graphics." data-ca="Contingut per a pantalles LED de gran format en event esportiu internacional. Marcador animat, branding en moviment i gràfiques de partit.">Contenido para pantallas LED de gran formato en evento deportivo internacional. Scoreboard animado, branding en movimiento y gráficas de partido.</div>
+        <div class="proj-pills"><span class="pill">After Effects</span><span class="pill">Cinema 4D</span><span class="pill">Premiere</span></div>
+      </div>
+      <div class="project-toggle-col">+</div>
+      <div class="proj-panel">
+        <div class="proj-panel-inner">
+          <div class="proj-img-grid">
+            <div class="proj-img"><img src="img/padel-1.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/padel-1.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/padel-2.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/padel-2.jpg</div>'"></div>
+            <div class="proj-img"><img src="img/padel-3.jpg" alt="" onerror="this.parentElement.innerHTML='<div class=proj-img-placeholder>img/padel-3.jpg</div>'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title" data-es="SOBRE MÍ" data-en="ABOUT" data-ca="SOBRE MI">SOBRE MÍ</h2>
+  </div>
+  <div class="sec-body">
+    <div class="about-grid">
+      <div class="about-bio reveal">
+        <p data-es="Creo <strong>experiencias visuales en vivo</strong> que difuminan la línea entre tecnología y arte — desde mapping arquitectónico en edificios históricos hasta pantallas LED en festivales masivos." data-en="I create <strong>live visual experiences</strong> that blur the line between technology and art — from architectural mapping on historic buildings to LED screens at massive festivals." data-ca="Creo <strong>experiències visuals en viu</strong> que difuminen la línia entre tecnologia i art — des de mapping arquitectònic en edificis històrics fins a pantalles LED en festivals massius.">Creo <strong>experiencias visuales en vivo</strong> que difuminan la línea entre tecnología y arte — desde mapping arquitectónico en edificios históricos hasta pantallas LED en festivales masivos.</p>
+        <p data-es="Radicada en Barcelona. Originaria de Argentina, con ciudadanía italiana. Me muevo con igual comodidad detrás de la pantalla diseñando y animando, y sobre el escenario configurando y operando en vivo. Disponible para instalaciones inmersivas, eventos en vivo y producciones TV en toda Europa." data-en="Based in Barcelona. Originally from Argentina, with Italian citizenship. I move equally well behind the screen designing and animating, and on-site setting up and operating live. Available for immersive installations, live events and TV productions across Europe." data-ca="Establerta a Barcelona. Originària d'Argentina, amb ciutadania italiana. Em moc amb igual comoditat darrere la pantalla dissenyant i animant, i sobre l'escenari configurant i operant en directe. Disponible per a instal·lacions immersives, events en viu i produccions TV a tota Europa.">Radicada en Barcelona. Originaria de Argentina, con ciudadanía italiana. Me muevo con igual comodidad detrás de la pantalla diseñando y animando, y sobre el escenario configurando y operando en vivo. Disponible para instalaciones inmersivas, eventos en vivo y producciones TV en toda Europa.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-row">
+          <div class="stat-num">7+</div>
+          <div class="stat-label" data-es="Años en motion design &amp; live visuals" data-en="Years in motion design &amp; live visuals" data-ca="Anys en motion design &amp; live visuals">Años en motion design &amp; live visuals</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">50+</div>
+          <div class="stat-label" data-es="Eventos en vivo operados" data-en="Live events operated" data-ca="Events en viu operats">Eventos en vivo operados</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">3</div>
+          <div class="stat-label" data-es="Países — AR · IT · ES" data-en="Countries — AR · IT · ES" data-ca="Països — AR · IT · ES">Países — AR · IT · ES</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">EU</div>
+          <div class="stat-label" data-es="Autorización de trabajo · Disponible para giras" data-en="Work authorization · Available to tour" data-ca="Autorització de treball · Disponible per a gires">Autorización de trabajo · Disponible para giras</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title" data-es="HERRAMIENTAS" data-en="TOOLS" data-ca="EINES">HERRAMIENTAS</h2>
+  </div>
+  <div class="skills-outer">
+    <div class="skill-block reveal">
+      <div class="skill-block-label" data-es="Live &amp; Mapping" data-en="Live &amp; Mapping" data-ca="Live &amp; Mapping">Live &amp; Mapping</div>
+      <ul class="skill-list">
+        <li>Resolume Arena</li>
+        <li>MadMapper</li>
+        <li>Beyond (Laser)</li>
+        <li>vMix / OBS Studio</li>
+        <li>ATEM / PTZ Cameras</li>
+        <li>NovaLCT</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-label" data-es="Motion &amp; 3D" data-en="Motion &amp; 3D" data-ca="Motion &amp; 3D">Motion &amp; 3D</div>
+      <ul class="skill-list">
+        <li>After Effects</li>
+        <li>Cinema 4D</li>
+        <li>Adobe Premiere Pro</li>
+        <li>Adobe Illustrator</li>
+        <li>Adobe Photoshop</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-label" data-es="Hardware &amp; Escenario" data-en="Hardware &amp; Stage" data-ca="Hardware &amp; Escenari">Hardware &amp; Escenario</div>
+      <ul class="skill-list">
+        <li data-es="Montaje de pantallas LED" data-en="LED Screen Assembly" data-ca="Muntatge de pantalles LED">Montaje de pantallas LED</li>
+        <li data-es="Calibración LED" data-en="LED Calibration" data-ca="Calibració LED">Calibración LED</li>
+        <li data-es="Instalación de proyectores" data-en="Projector Setup" data-ca="Instal·lació de projectors">Instalación de proyectores</li>
+        <li data-es="Sistemas de láser" data-en="Laser Systems" data-ca="Sistemes làser">Sistemas de láser</li>
+        <li data-es="Dirección multicámara" data-en="Multi-Camera Direction" data-ca="Direcció multicàmera">Dirección multicámara</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-label" data-es="Proceso Creativo" data-en="Creative Process" data-ca="Procés Creatiu">Proceso Creativo</div>
+      <ul class="skill-list">
+        <li data-es="Storyboard &amp; Concepto" data-en="Storyboard &amp; Concept" data-ca="Storyboard &amp; Concepte">Storyboard &amp; Concepto</li>
+        <li data-es="Dirección de Arte" data-en="Art Direction" data-ca="Direcció d'Art">Dirección de Arte</li>
+        <li data-es="Animación 2D / 3D" data-en="2D / 3D Animation" data-ca="Animació 2D / 3D">Animación 2D / 3D</li>
+        <li data-es="Diseño de contenido live" data-en="Live Content Design" data-ca="Disseny de contingut live">Diseño de contenido live</li>
+        <li data-es="Coordinación técnica" data-en="Technical Coordination" data-ca="Coordinació tècnica">Coordinación técnica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title" data-es="CONTACTO" data-en="CONTACT" data-ca="CONTACTE">CONTACTO</h2>
+  </div>
+  <div class="contact-outer">
+    <div class="avail-badge reveal">
+      <div class="avail-dot"></div>
+      <span data-es="Disponible para proyectos en Europa" data-en="Available for projects in Europe" data-ca="Disponible per a projectes a Europa">Disponible para proyectos en Europa</span>
+    </div>
+    <div class="contact-big reveal">
+      <a href="mailto:cate.amezaga@gmail.com" data-es="Trabajemos<br>juntos." data-en="Let's work<br>together." data-ca="Treballem<br>junts.">Trabajemos<br>juntos.</a>
+    </div>
+    <div class="contact-meta reveal">
+      <div class="contact-item">
+        <span class="contact-lbl" data-es="Email" data-en="Email" data-ca="Email">Email</span>
+        <a href="mailto:cate.amezaga@gmail.com" class="contact-val">cate.amezaga@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-lbl" data-es="Teléfono" data-en="Phone" data-ca="Telèfon">Teléfono</span>
+        <a href="tel:+34664182882" class="contact-val">+34 664 182 882</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-lbl" data-es="Ubicación" data-en="Location" data-ca="Ubicació">Ubicación</span>
+        <span class="contact-val">Barcelona, España</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-lbl" data-es="Disponibilidad" data-en="Availability" data-ca="Disponibilitat">Disponibilidad</span>
+        <span class="contact-val" data-es="Seasonal · Giras · EU" data-en="Seasonal · Touring · EU" data-ca="Seasonal · Gires · EU">Seasonal · Giras · EU</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Cate Amézaga — VJ · Motion · Mapping</p>
+  <p>Barcelona, Spain &nbsp;·&nbsp; EU Work Authorization</p>
+</footer>
+
+<script>
+// ─── LANG ───
+let currentLang = 'es';
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.lang = lang;
+
+  // Update all data-{lang} elements
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val) {
+      if (el.tagName === 'A' || el.tagName === 'P') {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    }
+  });
+}
+
+// ─── PROJECTS ───
+function toggleProj(row) {
+  const panel = row.querySelector('.proj-panel');
+  const isOpen = panel.classList.contains('open');
+
+  // close all
+  document.querySelectorAll('.proj-panel.open').forEach(p => p.classList.remove('open'));
+  document.querySelectorAll('.project-row.open').forEach(r => r.classList.remove('open'));
+
+  if (!isOpen) {
+    panel.classList.add('open');
+    row.classList.add('open');
+  }
+}
+
+// ─── REVEAL ───
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
